@@ -1,0 +1,18 @@
+# @matstream/babylon
+
+> Babylon.js 9.x adapter for MatStream spatial media: supports both Unreal/PCW-style surface binding (crop-to-fit on any mesh) and SRO Web-style dynamic 3D billboards (auto-reshaping landscape/portrait/square frames) with shared session texture/video caching.
+
+## Quickstart for AI Agents
+- Peer dependency: `@babylonjs/core >=9.0.0`
+- Manager: `const ms = new MatStreamBabylon(scene, camera, { mapName: "my_level" })` (add `projectId` + `apiKey` for keyed studio zones; omit for free public fill)
+- Surface mode (Unreal/PCW style): `ms.addZone({ zoneId: "tv_1", mode: "surface", mesh, format: "auto" })`
+- Dynamic billboard mode (SRO Web style): `ms.addZone({ zoneId: "plaza_1", mode: "dynamic-billboard", position: { x: 0, y: 0, z: 10 }, screenHeight: 2.5 })`
+- Per-frame tick: `ms.update(dtSeconds)` inside render loop (handles attention, raycast occlusion, and shared spatial video audio)
+- Teardown: `ms.dispose()`
+
+## Key Docs
+- `AGENTS.md` — Agent rules, build/test commands, module map
+- `docs/extraction-plan.md` — Extraction architecture from PCWWebPage
+- `ROADMAP.md` — Implementation status & open decisions
+- `.agent/skills/integrate-matstream/SKILL.md` — Step-by-step integration skill
+- `examples/babylon-quad/index.html` — Minimal Babylon.js 9.x example
